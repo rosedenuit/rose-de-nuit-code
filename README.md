@@ -3,62 +3,88 @@
 <head>
   <meta charset="UTF-8">
   <title>Générateur Rose de Nuit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     body {
+      background: linear-gradient(to bottom, #0f0f0f, #1a1a1a);
       font-family: 'Segoe UI', sans-serif;
-      background: #0a0a0a;
-      color: #f5f5f5;
+      color: #f8f8f8;
+      margin: 0;
       padding: 2em;
+      text-align: center;
     }
     h1 {
       color: #ff3c8d;
-      text-shadow: 0 0 10px #ff3c8d;
+      text-shadow: 0 0 8px #ff3c8d;
     }
     textarea, select, button {
       width: 100%;
-      margin-top: 1em;
+      max-width: 600px;
+      margin: 1em auto;
       padding: 1em;
+      font-size: 1em;
       border-radius: 8px;
       border: none;
-      font-size: 1em;
+      display: block;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    select {
+      background: #292929;
+      color: #fff;
     }
     button {
       background: #ff3c8d;
       color: white;
+      font-weight: bold;
       cursor: pointer;
-      transition: 0.2s;
+      transition: 0.3s;
     }
     button:hover {
-      background: #c82e70;
+      background: #d82d73;
     }
     .result {
-      margin-top: 2em;
-      background: #1a1a1a;
+      background: #191919;
+      border-left: 5px solid #ff3c8d;
       padding: 1em;
-      border-left: 4px solid #ff3c8d;
+      margin-top: 2em;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      white-space: pre-wrap;
+    }
+    footer {
+      margin-top: 3em;
+      color: #666;
+      font-size: 0.9em;
     }
   </style>
 </head>
 <body>
-  <h1>🌒 Générateur "Rose de Nuit"</h1>
-  <p>Écris ton message et choisis un style. Le générateur le transforme en langage codé mystérieux.</p>
 
-  <textarea id="inputMessage" rows="5" placeholder="Ex : Rejoins-moi à 21h, j'ai une cachette."></textarea>
+  <h1>🌒 Générateur "Rose de Nuit"</h1>
+  <p>Transforme ton message en langage codé mystique façon Fortnite.</p>
+
+  <textarea id="inputMessage" placeholder="Ex : Rejoins-moi à 22h dans la cachette."></textarea>
 
   <select id="messageType">
     <option value="rendezvous">🔐 Rendez-vous</option>
-    <option value="danger">⚠️ Alerte / Danger</option>
-    <option value="amour">💗 Amitié / Attachement</option>
-    <option value="attaque">🗡️ Plan d'attaque</option>
-    <option value="fuite">🌫️ Fuite / Repli</option>
+    <option value="danger">⚠️ Danger</option>
+    <option value="amour">💗 Attachement</option>
+    <option value="attaque">🗡️ Attaque</option>
+    <option value="fuite">🌫️ Fuite</option>
   </select>
 
-  <button onclick="generateCode()">Générer le message codé</button>
+  <button onclick="generateMessage()">Générer le message codé</button>
 
   <div class="result" id="codedMessage"></div>
 
+  <footer>Créé avec 🌹 par ton générateur "Rose de Nuit"</footer>
+
   <script>
-    function generateCode() {
+    function generateMessage() {
       const input = document.getElementById("inputMessage").value.toLowerCase();
       const type = document.getElementById("messageType").value;
       let code = input;
@@ -72,29 +98,6 @@
         "attaque": "la fleur écarlate",
         "fuite": "la danse des brumes",
         "ami": "la lame jumelle",
-        "aide": "le chuchotement d’encre",
-        "succès": "la fleur éclose",
-        "échec": "l’épine fanée",
-        "amour": "le lien des roses",
-        "cœur": "le feu sous la neige",
-        "nuit": "le voile d’obsidienne"
-      };
+        "allié": "la lame jumelle",
+        "aide": "le chuchote
 
-      for (let mot in dictionnaire) {
-        const regex = new RegExp(`\\b${mot}\\b`, 'gi');
-        code = code.replace(regex, dictionnaire[mot]);
-      }
-
-      const styles = {
-        rendezvous: "🌙 Le silence guidera nos pas. ",
-        danger: "👁️ L’œil du masque est éveillé. ",
-        amour: "🌹 Mon âme danse dans l’ombre. ",
-        attaque: "🗡️ Prépare la lame d’argent. ",
-        fuite: "🌫️ Le vent cache nos traces. "
-      };
-
-      document.getElementById("codedMessage").innerText = styles[type] + code;
-    }
-  </script>
-</body>
-</html>
